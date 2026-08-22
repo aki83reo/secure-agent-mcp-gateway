@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.git/
+.idea/
+.vscode/
+*.md
+!gateway/policy.yaml

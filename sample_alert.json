@@ -1,0 +1,9 @@
+{
+  "alert_id": "al-100",
+  "source_ip": "45.83.64.1",
+  "dest_ip": "10.0.0.9",
+  "alert_type": "brute_force",
+  "severity": "critical",
+  "timestamp": "2026-08-15T12:00:00Z",
+  "description": "Repeated failed SSH logins from a known-bad IP"
+}

@@ -1,0 +1,41 @@
+# Three deployable services = three gateway roles (same image).
+# Each run starts: main → gateway → mcp_server (stdio, in-process children).
+#
+#   cp .env.example .env   # set LLM_API_KEY
+#   docker compose up triage-viewer
+#   docker compose up triage-operator
+#   docker compose up triage-admin
+
+services:
+  triage-viewer:
+    build: .
+    image: secure-agent-mcp-gateway:latest
+    container_name: triage-viewer
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      LLM_API_KEY: ${LLM_API_KEY:?Set LLM_API_KEY in .env or the environment}
+      GATEWAY_ROLE: viewer
+    command: ["python", "main.py", "--mcp", "--role", "viewer", "--alert", "sample_alert.json"]
+
+  triage-operator:
+    build: .
+    image: secure-agent-mcp-gateway:latest
+    container_name: triage-operator
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      LLM_API_KEY: ${LLM_API_KEY:?Set LLM_API_KEY in .env or the environment}
+      GATEWAY_ROLE: operator
+    command: ["python", "main.py", "--mcp", "--role", "operator", "--alert", "sample_alert.json"]
+
+  triage-admin:
+    build: .
+    image: secure-agent-mcp-gateway:latest
+    container_name: triage-admin
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      LLM_API_KEY: ${LLM_API_KEY:?Set LLM_API_KEY in .env or the environment}
+      GATEWAY_ROLE: admin
+    command: ["python", "main.py", "--mcp", "--role", "admin", "--alert", "sample_alert.json"]

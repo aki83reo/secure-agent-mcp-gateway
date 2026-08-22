@@ -1,0 +1,11 @@
+pydantic>=2.0
+openai>=1.0
+python-dotenv>=1.0
+pyyaml>=6.0
+jsonschema>=4.0
+anyio>=4.0
+mcp>=1.9,<2
+langchain>=1.0
+langchain-openai>=0.3
+langgraph>=0.3
+langchain-mcp-adapters>=0.1

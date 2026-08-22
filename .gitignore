@@ -1,0 +1,33 @@
+# Virtualenvs / local Python
+.venv/
+venv/
+env/
+*.egg-info/
+.Python
+dist/
+build/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Python junk
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Docker
+*.log

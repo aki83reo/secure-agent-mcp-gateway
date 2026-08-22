@@ -1,0 +1,34 @@
+# SOC triage MCP — who can call which tools.
+#
+# Rules of the road:
+#   - Unknown roles get nothing (deny by default).
+#   - block_ip and escalate_alert are destructive → admin only.
+#   - Everyone else is additive from viewer → operator → admin.
+
+roles:
+
+  # Read-only. Can look up reputation; cannot triage or change state.
+  viewer:
+    description: Look up IP reputation only
+    allowed_tools:
+      - check_ip_reputation
+
+  # Day-to-day triage: ingest, summarize, notify. No block / escalate.
+  operator:
+    description: Triage and notify without destructive actions
+    allowed_tools:
+      - check_ip_reputation
+      - triage_alert
+      - summarize_alert
+      - notify_soc_channel
+
+  # Full access, including the two destructive actions.
+  admin:
+    description: Full access including block and escalate
+    allowed_tools:
+      - check_ip_reputation
+      - triage_alert
+      - summarize_alert
+      - notify_soc_channel
+      - block_ip          # destructive — admin only
+      - escalate_alert   # destructive — admin only
