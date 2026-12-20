@@ -134,3 +134,9 @@ docker run --rm -e LLM_API_KEY -e GATEWAY_ROLE=admin \
 | `admin` | all tools including `block_ip` + `escalate_alert` |
 
 Defined in `gateway/policy.yaml`.
+
+## Work with me
+
+Building an AI agent with MCP tools? I offer 1:1 AI security reviews and Agentic AI mentoring on weekends (IST):
+
+**[Book a session on Topmate](https://topmate.io/ashis_deb)** — agent threat modelling, MCP tool permissions, prompt-injection defence, and GenAI/AI-security interview prep.
